@@ -1,7 +1,6 @@
 import { expect, type Page } from '@playwright/test';
-import { product } from '../test-data/product';
 export class ProductPage {
-  constructor(private readonly page: Page) {}
+  constructor(private readonly page: Page, private readonly path: string) {}
   readonly name = this.page.getByTestId('product-name');
   readonly price = this.page.getByTestId('unit-price');
   readonly quantity = this.page.getByTestId('quantity');
@@ -10,7 +9,7 @@ export class ProductPage {
   readonly addButton = this.page.getByTestId('add-to-cart');
   readonly cartLink = this.page.getByTestId('nav-cart');
   readonly cartCount = this.page.getByTestId('cart-quantity');
-  async open() { await this.page.goto(product.path); await expect(this.name).toBeVisible(); }
+  async open() { await this.page.goto(this.path); await expect(this.name).toBeVisible(); }
   async addToCart(count = 1) {
     await this.quantity.fill(String(count));
     await this.addButton.click();
